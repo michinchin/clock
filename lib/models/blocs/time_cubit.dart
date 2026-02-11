@@ -14,11 +14,22 @@ class TimeCubit extends Cubit<TimeState> {
     _timer = Timer.periodic(
       const Duration(milliseconds: 500),
       (_) {
-        emit(TimeState(DateTime.now()));
+        emit(state.copyWith(now: DateTime.now()));
       },
     );
   }
-  
+
+  void toggleClockVisibility() {
+    emit(state.copyWith(showClock: !state.showClock));
+  }
+
+  void setClockType(ClockType type) {
+    emit(state.copyWith(clockType: type));
+  }
+
+  void toggle24Hour() {
+    emit(state.copyWith(is24Hour: !state.is24Hour));
+  }
 
   @override
   Future<void> close() {
